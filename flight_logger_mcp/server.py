@@ -48,7 +48,7 @@ _METER_URL = "https://proofof.ai/verify"
 @mcp.tool()
 def log_flight(drone_id: str, duration_min: float, distance_km: float, max_altitude_m: float,
                location: str = "", notes: str = "", battery_start_pct: float = 100, battery_end_pct: float = 20,
-               api_key: str = "") -> str:
+               api_key: str = "") -> dict:
     """Log a completed drone/aircraft flight with full telemetry data.
 
     Behavior:
@@ -137,7 +137,7 @@ def log_flight(drone_id: str, duration_min: float, distance_km: float, max_altit
 
 
 @mcp.tool()
-def flight_summary(drone_id: str = "", last_n: int = 10, api_key: str = "") -> str:
+def flight_summary(drone_id: str = "", last_n: int = 10, api_key: str = "") -> dict:
     """Get flight history and statistics for a drone or all drones.
 
     Behavior:
@@ -202,7 +202,7 @@ def flight_summary(drone_id: str = "", last_n: int = 10, api_key: str = "") -> s
 
 
 @mcp.tool()
-def compliance_report(drone_id: str, api_key: str = "") -> str:
+def compliance_report(drone_id: str, api_key: str = "") -> dict:
     """Generate a compliance report for a drone — regulatory adherence, altitude violations, maintenance status.
 
     Behavior:
@@ -271,7 +271,7 @@ def compliance_report(drone_id: str, api_key: str = "") -> str:
 
 
 @mcp.tool()
-def list_drones(api_key: str = "") -> str:
+def list_drones(api_key: str = "") -> dict:
     """List all registered drones and their flight statistics.
 
     Behavior:
